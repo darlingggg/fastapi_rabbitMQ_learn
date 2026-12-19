@@ -21,4 +21,4 @@
    uv run uvicorn main:app --reload
    ```
 
-4. 在 `test_main.http` 中执行 `POST /messages`，也可以用 [Swagger UI](http://127.0.0.1:8000/docs) 发送 `{"message": "hello, fastapi rabbitmq!"}`。接口返回 `202` 后，在消费者终端查看 `消费者收到消息：hello, fastapi rabbitmq!`。
+4. 在 `test/test_main.http` 中执行 `POST /messages`，也可以用 [Swagger UI](http://127.0.0.1:8000/docs) 发送 `{"message": "hello, fastapi rabbitmq!"}`。接口返回 `202` 后，在消费者终端查看 `消费者收到消息：hello, fastapi rabbitmq!`。
