@@ -1,5 +1,5 @@
 import asyncio
-from mq_config.publisher import publish_json
+from basic.mq_config.publisher import publish_json
 
 def main() -> None:
     data = {"id": 1, "name": "胡歌"}

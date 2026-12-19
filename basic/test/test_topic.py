@@ -1,5 +1,5 @@
 import asyncio
-from mq_config.exchange.topic import publish_message
+from basic.mq_config.exchange.topic import publish_message
 
 def main() -> None:
     asyncio.run(publish_message("china sport","china.sport"))

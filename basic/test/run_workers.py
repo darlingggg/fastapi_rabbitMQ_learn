@@ -1,7 +1,7 @@
 import asyncio
 
-from mq_config.consumers.consumer2 import run_worker
-from mq_config.rabbitmq import connect_rabbitmq
+from basic.mq_config.consumers.consumer2 import run_worker
+from basic.mq_config.rabbitmq import connect_rabbitmq
 
 
 async def main() -> None:

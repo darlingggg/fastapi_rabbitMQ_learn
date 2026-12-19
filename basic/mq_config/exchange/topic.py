@@ -1,6 +1,6 @@
 from aio_pika import Message,ExchangeType
 
-from mq_config.rabbitmq import connect_rabbitmq
+from basic.mq_config.rabbitmq import connect_rabbitmq
 
 
 async def publish_message(text: str,routing_key:str) -> None:

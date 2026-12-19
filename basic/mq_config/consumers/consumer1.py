@@ -2,7 +2,7 @@ import asyncio
 
 from aio_pika.abc import AbstractIncomingMessage
 
-from mq_config.rabbitmq import SIMPLE_QUEUE, connect_rabbitmq
+from basic.mq_config.rabbitmq import SIMPLE_QUEUE, connect_rabbitmq
 
 
 async def listen_simple_queue_message(message: AbstractIncomingMessage) -> None:

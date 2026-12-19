@@ -1,6 +1,6 @@
 import asyncio
 from aio_pika import ExchangeType, Message
-from mq_config.rabbitmq import connect_rabbitmq
+from basic.mq_config.rabbitmq import connect_rabbitmq
 
 async def main() -> None:
     connection = await connect_rabbitmq()

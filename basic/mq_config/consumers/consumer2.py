@@ -2,7 +2,7 @@ import asyncio
 
 from aio_pika.abc import AbstractConnection, AbstractIncomingMessage
 
-from mq_config.rabbitmq import connect_rabbitmq
+from basic.mq_config.rabbitmq import connect_rabbitmq
 
 QUEUE_NAME = "work.queue"
 RESET_COLOR = "\033[0m"

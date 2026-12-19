@@ -1,0 +1,23 @@
+@host = http://127.0.0.1:8001
+
+### 创建订单，保存交易订单 ID 和支付单 ID
+POST {{host}}/orders
+Content-Type: application/json
+
+{
+  "amount_cents": 2599
+}
+
+> {%
+    client.global.set("hmallOrderId", response.body.order_id);
+    client.global.set("hmallPayOrderId", response.body.pay_order_id);
+%}
+
+### 余额支付
+POST {{host}}/pay-orders/{{hmallPayOrderId}}/pay
+
+### 查询订单，对照消费者启动前后的两个状态
+GET {{host}}/orders/{{hmallOrderId}}
+
+### 查询钱包，重复支付后余额只扣一次
+GET {{host}}/wallet

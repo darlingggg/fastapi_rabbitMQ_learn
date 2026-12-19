@@ -3,7 +3,7 @@ import asyncio
 
 from aio_pika import Message
 
-from mq_config.rabbitmq import connect_rabbitmq
+from basic.mq_config.rabbitmq import connect_rabbitmq
 
 
 async def publish_messages(queue_name: str, count: int) -> None:

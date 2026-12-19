@@ -1,5 +1,5 @@
 import asyncio
-from mq_config.exchange.fanout import publish_message
+from basic.mq_config.exchange.fanout import publish_message
 
 
 
