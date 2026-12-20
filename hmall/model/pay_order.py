@@ -10,6 +10,7 @@ from .base import Base
 class PayStatus(StrEnum):
     PENDING = "pending"
     PAID = "paid"
+    CLOSED = "closed"
 
 
 class PayOrder(Base):

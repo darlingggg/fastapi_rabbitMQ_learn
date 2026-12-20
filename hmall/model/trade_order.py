@@ -10,6 +10,7 @@ from .base import Base
 class OrderStatus(StrEnum):
     PENDING_PAYMENT = "pending_payment"
     PAID = "paid"
+    CANCELLED = "cancelled"
 
 
 class TradeOrder(Base):

@@ -4,7 +4,7 @@ from time import monotonic, time_ns
 from unittest import IsolatedAsyncioTestCase, main
 from uuid import uuid4
 
-from hmall.config.rabbitmq import connect_rabbitmq, declare_order_check_queue
+from hmall.config.rabbitmq import connect_rabbitmq, declare_order_check_topology
 from hmall.service.order_check_publisher import publish_order_check
 
 
@@ -15,7 +15,7 @@ class OrderCheckPublisherTest(IsolatedAsyncioTestCase):
 
         async with await connect_rabbitmq() as connection:
             channel = await connection.channel()
-            queue = await declare_order_check_queue(channel, f"test.order.check.{uuid4().hex}")
+            _, queue, _ = await declare_order_check_topology(channel, f"test.order.check.{uuid4().hex}")
             try:
                 async with queue.iterator() as messages:
                     started = monotonic()

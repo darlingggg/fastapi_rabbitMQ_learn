@@ -15,6 +15,10 @@ class PayOrderNotFound(Exception):
     pass
 
 
+class PayOrderClosed(Exception):
+    pass
+
+
 class InsufficientBalance(Exception):
     pass
 
@@ -32,9 +36,11 @@ async def get_wallet_balance(session: AsyncSession) -> WalletBalance:
 
 async def try_pay_order_by_balance(session: AsyncSession, pay_order_id: int) -> PaymentResult:
     async with session.begin():
-        payment = await session.get(PayOrder, pay_order_id)
+        payment = await session.get(PayOrder, pay_order_id, with_for_update=True)
         if payment is None:
             raise PayOrderNotFound
+        if payment.status == PayStatus.CLOSED:
+            raise PayOrderClosed
 
         order_id = payment.order_id
         if payment.status == PayStatus.PENDING:
