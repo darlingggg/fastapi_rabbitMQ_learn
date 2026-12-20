@@ -1,6 +1,7 @@
 from datetime import UTC, datetime
 
 from aio_pika.exceptions import AMQPException
+from sqlalchemy import update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ..config.database import DEMO_WALLET_ID
@@ -31,19 +32,29 @@ async def get_wallet_balance(session: AsyncSession) -> WalletBalance:
 
 async def try_pay_order_by_balance(session: AsyncSession, pay_order_id: int) -> PaymentResult:
     async with session.begin():
-        # 同一支付单上的并发请求会依次获得行锁，只有第一次扣余额。
-        payment = await session.get(PayOrder, pay_order_id, with_for_update=True)
+        payment = await session.get(PayOrder, pay_order_id)
         if payment is None:
             raise PayOrderNotFound
 
         order_id = payment.order_id
         if payment.status == PayStatus.PENDING:
-            wallet = await session.get_one(Wallet, DEMO_WALLET_ID, with_for_update=True)
-            if wallet.balance_cents < payment.amount_cents:
-                raise InsufficientBalance
-            wallet.balance_cents -= payment.amount_cents
-            payment.status = PayStatus.PAID
-            payment.paid_at = datetime.now(UTC).replace(tzinfo=None)
+            # 只有成功将状态从 PENDING 改为 PAID 的请求可以扣款。
+            payment_update = await session.execute(
+                update(PayOrder)
+                .where(PayOrder.id == pay_order_id, PayOrder.status == PayStatus.PENDING)
+                .values(status=PayStatus.PAID, paid_at=datetime.now(UTC).replace(tzinfo=None))
+            )
+            if payment_update.rowcount == 1:
+                amount_cents = payment.amount_cents
+                wallet_update = await session.execute(
+                    update(Wallet)
+                    .where(Wallet.id == DEMO_WALLET_ID, Wallet.balance_cents >= amount_cents)
+                    .values(balance_cents=Wallet.balance_cents - amount_cents)
+                )
+                if wallet_update.rowcount == 0:
+                    # 保留钱包不存在时的异常，余额不足则回滚支付状态。
+                    await session.get_one(Wallet, DEMO_WALLET_ID)
+                    raise InsufficientBalance
 
     # 余额和支付单提交后再通知交易服务。投递失败时重试此接口即可补发。
     try:

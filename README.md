@@ -16,7 +16,7 @@ POST /pay-orders/{pay_order_id}/pay
 
 ### 启动依赖
 
-在项目根目录运行 `uv sync`。RabbitMQ 连接沿用 `basic/mq_config/rabbitmq.py`；当前 Docker 映射为本机 `25672`，vhost 为 `/hmall`。需要换连接时，在 API 和消费者终端都设置 `RABBITMQ_URL`，例如 `amqp://用户名:密码@127.0.0.1:25672/%2Fhmall`。
+在项目根目录运行 `uv sync`。RabbitMQ 连接在 `hmall/config/rabbitmq.py` 中配置；当前 Docker 映射为本机 `25672`，vhost 为 `/hmall`。需要换连接时，在 API 和消费者终端都设置 `RABBITMQ_URL`，例如 `amqp://用户名:密码@127.0.0.1:25672/%2Fhmall`。
 
 如果已经有 MySQL，在自己的实例里创建练习数据库，再把下列地址中的账号、密码和端口换成自己的值。API 第一次启动会创建三张表，并为练习钱包存入 `100000` 分。
 
